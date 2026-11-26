@@ -31,11 +31,11 @@ grammar below was chosen to work without it rather than to fake it.
    References: *For All Mankind* (the ground-level realism, not the alt-history),
    the NASA Apollo press kits, and Michael Collins' photograph of Eagle with the
    whole of Earth behind it.
-2. **The journey.** Você está preso na cadeira e ainda não aconteceu nada. Sobe,
+2. **The journey.** Você está preso na cadeira e ainda nêo aconteceu nada. Sobe,
    e a subida é violenta e feia. O motor corta e fica tudo em silêncio. A janela
    clareia e a Terra ocupa tudo. Você volta para a cabine com as outras pessoas.
 3. **The energy curve.** Calmo, alto, muito baixo, alto de novo mas de outro
-   jeito, calmo. O segundo alto não é barulho, é escala.
+   jeito, calmo. O segundo alto nêo é barulho, é escala.
 4. **Feeling, and the one moment.** Below, in its own section. The one moment is
    the planet taking the entire screen.
 5. **One thing no other site does.** A janela é de verdade: você mexe o ponteiro
@@ -43,7 +43,7 @@ grammar below was chosen to work without it rather than to fake it.
 6. **Distance from premium-minimal.** Editorial e contido. Nada de maximalismo:
    a foto é o evento, o resto sai da frente.
 7. **One unbroken world, or distinct scenes?** Cenas distintas, sustentadas por
-   uma tensão única entre dois lados. Não é um voo contínuo.
+   uma tensêo única entre dois lados. Nêo é um voo contínuo.
 8. **Assets.** Nenhum. Mundo inteiramente gerado, sete stills.
 
 **Vehicle name.** MERIDIANO *(assumido)*. Page copy is pt-BR, because that is
@@ -110,7 +110,7 @@ One line per act: the emotion, then what on screen causes it.
 
 | Act | Feeling | What causes it |
 |---|---|---|
-| 1 | Contenção | A full cabin of ordinary strapped-in people beside a pale, empty, uneventful sky. Nothing has happened, and both columns say so. |
+| 1 | Contençêo | A full cabin of ordinary strapped-in people beside a pale, empty, uneventful sky. Nothing has happened, and both columns say so. |
 | 2 | Peso | The divider is shoved left by the scroll. The outside is all fire and vibration; the inside is reduced to plain text under load. |
 | 3 | Silêncio | Loose harnesses, floating hair, faces turned. The porthole wipes clear and the first blue edge arrives. This act is deliberately quiet, because it is the one before the peak. |
 | 4 | **Escala (PICO)** | The divider leaves. The porthole opens past the corners of the screen and the planet takes everything. |
@@ -144,7 +144,7 @@ the 6-to-7-acts-at-13.6-13.8 band that every prior build landed in.
 
 | # | Beat | Device family | Span | Why this one |
 |---|---|---|---|---|
-| 1 | Contenção | `flow` + `in` | ~1.0 | The split has to be legible before it moves. A static 50/50 establishes the format in one screen. |
+| 1 | Contençêo | `flow` + `in` | ~1.0 | The split has to be legible before it moves. A static 50/50 establishes the format in one screen. |
 | 2 | Peso | `pin` + `parallax` | 2.6 | The divider position is driven from `--sc-p`: the argument is literally one side taking room from the other. |
 | 3 | Silêncio | `reveal` | 1.6 | A wipe is a change of state, and this beat is a change of state: the window clears. |
 | 4 | **Escala** | `pin` + bespoke pointer | **3.8** | The collapse needs room to be felt. This is the peak and it holds the most scroll. |
@@ -172,7 +172,7 @@ Scrolled cold, one word per act, then diffed against the intended curve above.
 
 | Act | Intended | Felt | Verdict |
 |---|---|---|---|
-| 1 | Contenção | contenção | matches |
+| 1 | Contençêo | contençêo | matches |
 | 2 | Peso | **vazio** | **wrong** |
 | 3 | Silêncio | silêncio | matches |
 | 4 | Escala | escala | matches, and it is the largest visual change on the page |
