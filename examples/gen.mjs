@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * inemaimg client. Stills only: this build generates no video.
+ * ARCKHÉimg client. Stills only: this build generates no video.
  *
  *   node gen.mjs <slug> "<prompt>" [--w 2048] [--h 1152] [--seed N] [--steps 4]
  *
@@ -11,7 +11,7 @@
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
 
-const HOST = process.env.INEMAIMG || "http://localhost:8000";
+const HOST = process.env.ARCKHÉIMG || "http://localhost:8000";
 const MODEL = "flux2-klein";
 
 export const PREAMBLE =

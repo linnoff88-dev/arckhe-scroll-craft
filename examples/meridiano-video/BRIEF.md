@@ -8,7 +8,7 @@ first thing to overwrite when they answer.
 
 The subject, in their words, verbatim:
 
-> quero criar uma pagina de um fogueter realista vc pode usar a inemaimg pra
+> quero criar uma pagina de um fogueter realista vc pode usar a ARCKHÉimg pra
 > criar as imagens, este foguete leva muitas pessoas, para girar em votla da
 > terra com uma capaciadar muito realista de ver o planeta
 
@@ -18,7 +18,7 @@ Their two later constraints, verbatim:
 
 > nao usar o kie
 
-So: stills only, generated on the local inemaimg server with `flux2-klein`. No
+So: stills only, generated on the local ARCKHÉimg server with `flux2-klein`. No
 video anywhere on the page, and no kie.ai spend. This removes the `scrub`
 device family entirely, which is a structural constraint, not a downgrade: the
 grammar below was chosen to work without it rather than to fake it.
@@ -309,5 +309,5 @@ untested on hardware.
 
 ## The CTA
 
-"Reservar assento" now points at **https://eventos.inema.pro**, on both builds.
+"Reservar assento" now points at **https://eventos.ARCKHÉ.pro**, on both builds.
 One label, one destination, used everywhere on the page.

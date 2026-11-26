@@ -139,10 +139,10 @@ disso foi testado em hardware.
 8 gerações de vídeo no kling-25 a 1080p, 325 créditos cada, incluindo uma
 refeita da perna 6 (a nave nêo voltou ao quadro na primeira, o que deixaria as
 pernas 5 e 6 com a mesma emoçêo e uma delas viraria enchimento). Total 2.600
-créditos de cerca de 585.000. Mais um still gerado local no inemaimg, custo zero.
+créditos de cerca de 585.000. Mais um still gerado local no ARCKHÉimg, custo zero.
 
 Geraçêo paga: o modo ilimitado da conta nêo vale nesta sessêo.
 
 ## CTA
 
-"Reservar assento" aponta para https://eventos.inema.pro, igual às outras duas.
+"Reservar assento" aponta para https://eventos.ARCKHÉ.pro, igual às outras duas.
