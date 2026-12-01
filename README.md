@@ -1,3 +1,5 @@
+**Idiomas:** [Português](README.pt.md) · [English](README.en.md) · [Español](README.es.md)
+
 # scrollcraft
 
 **ðŸ‡§ðŸ‡· [Português](README.md) Â· ðŸ‡ºðŸ‡¸ [English](README.en.md) Â· ðŸ‡ªðŸ‡¸ [Espaê±ol](README.es.md)**
