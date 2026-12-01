@@ -6,7 +6,7 @@
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-scroll-craft/guia/es/**
 
 La mayoría de los sitios web generados por IA fallan en una de dos direcciones. O son correctos y fáciles de olvidar, o tienen una animación de desplazamiento llamativa, con texto de cuerpo en una proporción de 2.1:1, un titular que ocupa seis líneas en un teléfono y las mismas seis secciones que aparecen en cualquier otra página hecha con IA. scrollcraft está diseñado para no fallar de ninguna de esas maneras: trata la **interacción** y la **ejecución** como una sola tarea, no como dos.
 

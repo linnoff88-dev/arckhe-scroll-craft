@@ -1,14 +1,14 @@
-**Idiomas:** [Português](README.pt.md) · [English](README.en.md) · [Español](README.es.md)
+[![arckhe-scroll-craft — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-scroll-craft/)
 
 # scrollcraft
 
-**ðŸ‡§ðŸ‡· [Português](README.md) Â· ðŸ‡ºðŸ‡¸ [English](README.en.md) Â· ðŸ‡ªðŸ‡¸ [Espaê±ol](README.es.md)**
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 **A Claude Code skill that builds premium, scroll-driven websites, and holds them to a real design standard.**
 
-## ðŸ“– Guia de uso
+## 📖 Guia de uso
 
-Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-scroll-craft/guia/**
 
 Most AI website output fails in one of two directions. It is either well behaved and forgettable, or it is a flashy scroll animation with 2.1:1 body text, a headline that wraps to six lines on a phone, and the same six sections every other AI page has. scrollcraft is built to fail neither way: it treats **interaction** and **craft** as one job rather than two.
 
@@ -21,17 +21,17 @@ Most AI website output fails in one of two directions. It is either well behaved
 
 Same skill, same engine, no shared skeleton. The differences below are not themes: they are different page grammars, different navigation models, different endings.
 
-### Orrery Â· a travel practice
+### Orrery · a travel practice
 One unbroken world. The whole page is a single fixed stage: you fall into a handmade scale model of the Earth, land in Kyoto, cross to Patagonia and the Sahara, and rise back to the workbench you started on. No section boundaries anywhere.
 
 ![Orrery, a continuous-world scroll flight](media/orrery.webp)
 
-### PERKFORM Â· a protein coffee
+### PERKFORM · a protein coffee
 A filmic one-shot that hard-cuts to two full-bleed inverted grounds mid-page. Loud, product-forward, and the only one of the three that raises its voice.
 
 ![PERKFORM, a filmic one-shot product page](media/perkform.webp)
 
-### Fallowbank Â· a landscape design-build studio
+### Fallowbank · a landscape design-build studio
 Quiet, documentary, restrained. Museum-label copy over real photography, and a close that is a line of running text rather than a button.
 
 ![Fallowbank, a restrained documentary page](media/fallowbank.webp)
@@ -128,21 +128,21 @@ Builds land in `<workspace>/builds/<name>/`; your registry is `<workspace>/FINGE
 
 ```
 plugins/main-design/
-â””â”€â”€ skills/scrollcraft/
-    â”œâ”€â”€ SKILL.md            the procedure: interview, grammar, score, build, verify
-    â”œâ”€â”€ references/
-    â”‚   â”œâ”€â”€ uniqueness.md   eight page grammars, the signature move, the fingerprint gate
-    â”‚   â”œâ”€â”€ feel.md         the feeling curve, the engineered peak, the feel check
-    â”‚   â”œâ”€â”€ devices.md      nine scroll devices and the cue contract
-    â”‚   â”œâ”€â”€ worldflight.md  continuous-world mode: one fixed stage, no seams
-    â”‚   â”œâ”€â”€ worlds.md       art direction, and the style-preamble method
-    â”‚   â”œâ”€â”€ taste.md        the design floor: spacing, type, colour, depth, motion
-    â”‚   â”œâ”€â”€ assets.md       generation, camera moves, encoding for scrubbing
-    â”‚   â”œâ”€â”€ verify.md       the harness, and what it cannot tell you
-    â”‚   â””â”€â”€ template.html   a starting skeleton, not a layout
-    â”œâ”€â”€ engine/             scrollcraft.js + .css. The mechanism, never edited per project
-    â”œâ”€â”€ templates/          the empty registry a new workspace is seeded from
-    â””â”€â”€ scripts/            doctor Â· workspace Â· kie Â· encode Â· serve Â· shoot Â· worldflight-assert
+└── skills/scrollcraft/
+    ├── SKILL.md            the procedure: interview, grammar, score, build, verify
+    ├── references/
+    │   ├── uniqueness.md   eight page grammars, the signature move, the fingerprint gate
+    │   ├── feel.md         the feeling curve, the engineered peak, the feel check
+    │   ├── devices.md      nine scroll devices and the cue contract
+    │   ├── worldflight.md  continuous-world mode: one fixed stage, no seams
+    │   ├── worlds.md       art direction, and the style-preamble method
+    │   ├── taste.md        the design floor: spacing, type, colour, depth, motion
+    │   ├── assets.md       generation, camera moves, encoding for scrubbing
+    │   ├── verify.md       the harness, and what it cannot tell you
+    │   └── template.html   a starting skeleton, not a layout
+    ├── engine/             scrollcraft.js + .css. The mechanism, never edited per project
+    ├── templates/          the empty registry a new workspace is seeded from
+    └── scripts/            doctor · workspace · kie · encode · serve · shoot · worldflight-assert
 ```
 
 [`CHANGELOG.md`](plugins/main-design/skills/scrollcraft/CHANGELOG.md) is worth reading on its own: it records what broke on each build and the rule that came out of it, rather than a feature list.
@@ -160,7 +160,3 @@ The engine is the mechanism and it is **never edited per project**. Theme it wit
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
-
----
-
-Projeto  - ARCKHÉe

@@ -6,7 +6,7 @@
 
 ## 📖 User guide
 
-Complete guide (landing page + step-by-step instructions): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
+Complete guide (landing page + step-by-step instructions): **https://linnoff88-dev.github.io/arckhe-scroll-craft/guia/en/**
 
 Most AI website output fails in one of two ways. It is either well behaved and forgettable, or a flashy scroll animation with 2.1:1 body text, a headline that wraps to six lines on a phone, and the same six sections every other AI page has. scrollcraft is built to avoid both: it treats **interaction** and **craft** as one job rather than two.
 
