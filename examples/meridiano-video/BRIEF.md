@@ -309,5 +309,5 @@ untested on hardware.
 
 ## The CTA
 
-"Reservar assento" now points at **https://eventos.ARCKHÉ.pro**, on both builds.
+"Reservar assento" now points at **https://eventos.ARCKHÉ AI**, on both builds.
 One label, one destination, used everywhere on the page.

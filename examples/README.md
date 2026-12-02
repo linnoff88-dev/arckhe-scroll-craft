@@ -7,7 +7,7 @@ They are here as **source**, because the source is the teachable part. The
 generated media is not committed: the repo's `.gitignore` refuses `*.mp4` and
 `builds/` on purpose, since a single build with seven video legs is 45MB and
 committing it once puts it in history permanently. The live pages, with their
-media, are published at **eventos.ARCKHÉ.pro**.
+media, are published at **eventos.ARCKHÉ AI**.
 
 | | Grammar | Media | Weight |
 |---|---|---|---|

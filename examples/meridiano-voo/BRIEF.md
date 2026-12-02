@@ -145,4 +145,4 @@ Geraçêo paga: o modo ilimitado da conta nêo vale nesta sessêo.
 
 ## CTA
 
-"Reservar assento" aponta para https://eventos.ARCKHÉ.pro, igual às outras duas.
+"Reservar assento" aponta para https://eventos.ARCKHÉ AI, igual às outras duas.
