@@ -1,310 +1,35 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MERIDIANO · um voo só, do assento até a Terra</title>
-<meta name="description" content="Um veículo tripulado que sobe com a cabine cheia e dá a volta na Terra. A página inteira é o voo, sem um corte.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0D0F'/><circle cx='16' cy='16' r='7' fill='none' stroke='%23E8863A' stroke-width='2'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
-<link rel="stylesheet" href="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/">
-<style>
-  :root {
-    --sc-canvas:     #0B0D0F;
-    --sc-surface:    #15181C;
-    --sc-ink:        #ECEEF0;
-    --sc-ink-soft:   #98A2AA;
-    --sc-accent:     #E8863A;
-    --sc-accent-ink: #0B0D0F;
-    --sc-font-display: "Archivo", system-ui, sans-serif;
-    --sc-font-text:    "IBM Plex Sans", system-ui, sans-serif;
-  }
-
-  /* ------------------------------------------------------------- the rail -- */
-  /* The nav of a continuous world is a map, and it has to be clickable: a world
-     you cannot skip around in is a video. The engine renders no rail; it
-     publishes the leg index and local progress and fires sc:waypoint, and the
-     drawing is the page's job. */
-  /* On the right, because that is the free column. Measured at 1440x900: the
-     two display headlines run y169-810 and y347-810, straight through the
-     rail's y315-585 band. The only copy on this side, "Casco de voo", sits at
-     y730-810 and clears the rail by 134px, so it does not have to move. */
-  /* Centred with align-content, NOT with translateY: a transformed element
-     becomes the containing block for any fixed descendant, which pinned the
-     backing band to the rail's own height and drew it as a bounded rectangle
-     over the photograph. */
-  .rail {
-    position: fixed; z-index: var(--sc-z-chrome);
-    right: var(--sc-gutter); top: 0; bottom: 0;
-    display: grid; align-content: center; justify-items: end; gap: var(--sc-3);
-    pointer-events: none;
-  }
-  .rail__leg, .rail__play { pointer-events: auto; }
-  /* It floats over footage that swings from black space to lit cloud, so no
-     fixed colour holds on its own. A soft plate under it does. */
-  /* Anchored to the edge of the screen, full height, fading inward. A plate
-     sized to the rail itself clips its own falloff and renders as a grey box
-     with hard edges pasted on the photograph; a band that runs off three sides
-     has no boundary to show. */
-  .rail::before {
-    content: ""; position: fixed; right: 0; top: 0; bottom: 0; width: 15rem;
-    background: linear-gradient(to left,
-      rgba(5,7,10,.5) 0%, rgba(5,7,10,.26) 38%, rgba(5,7,10,0) 100%);
-    pointer-events: none; z-index: -1;
-  }
-  /* The dash sits on the OUTSIDE edge now, so the label reads inward toward the
-     picture instead of off the edge of the screen. */
-  .rail__leg {
-    all: unset; pointer-events: auto; cursor: pointer; display: grid; grid-template-columns: auto 1.5rem;
-    align-items: center; gap: var(--sc-3); text-align: right;
-    font-family: var(--sc-font-display); font-size: var(--sc-t-xs);
-    font-weight: 600; letter-spacing: var(--sc-track-wide); text-transform: uppercase;
-    /* Was 34%, which read as broken rather than as quiet over bright footage. */
-    color: color-mix(in oklab, var(--sc-ink) 62%, transparent);
-    text-shadow: 0 1px 3px rgba(5, 7, 10, .85);
-    transition: color 180ms var(--sc-ease-out);
-  }
-  .rail__leg::before {
-    content: ""; order: 2; height: 1px; width: 1.5rem; background: currentColor;
-    justify-self: end;
-    transition: width 220ms var(--sc-ease-out), background 180ms var(--sc-ease-out);
-  }
-  .rail__name { order: 1; }
-  .rail__leg:hover { color: color-mix(in oklab, var(--sc-ink) 72%, transparent); }
-  .rail__leg:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 6px; border-radius: 2px; }
-  .rail__leg[aria-current="true"] { color: var(--sc-ink); }
-  .rail__leg[aria-current="true"]::before { background: var(--sc-accent); width: 2.75rem; }
-  /* The label of the leg you are on is the only one that reads at full size;
-     the rest are a position, not a menu. */
-  .rail__name { opacity: 0; transition: opacity 200ms var(--sc-ease-out); }
-  .rail__leg[aria-current="true"] .rail__name,
-  .rail:hover .rail__name { opacity: 1; }
-
-  /* Autoplay. The flight is normally steered by hand; this hands it back. */
-  .rail__play {
-    all: unset; pointer-events: auto; cursor: pointer; display: grid; grid-template-columns: auto 1.5rem;
-    align-items: center; gap: var(--sc-3); margin-bottom: var(--sc-4); text-align: right;
-    font-family: var(--sc-font-display); font-size: var(--sc-t-xs);
-    font-weight: 600; letter-spacing: var(--sc-track-wide); text-transform: uppercase;
-    color: color-mix(in oklab, var(--sc-ink) 74%, transparent);
-    text-shadow: 0 1px 3px rgba(5, 7, 10, .85);
-    transition: color 180ms var(--sc-ease-out);
-  }
-  .rail__icon { order: 2; justify-self: end; }
-  .rail__playname { order: 1; }
-  .rail__play:hover { color: var(--sc-ink); }
-  .rail__play:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 6px; border-radius: 2px; }
-  .rail__icon {
-    width: 0; height: 0; margin-left: .35rem;
-    border-left: .6rem solid currentColor;
-    border-top: .4rem solid transparent; border-bottom: .4rem solid transparent;
-  }
-  .rail__play[aria-pressed="true"] { color: var(--sc-accent); }
-  /* Playing: the triangle becomes a pause bar pair. */
-  .rail__play[aria-pressed="true"] .rail__icon {
-    width: .55rem; height: .8rem; margin-left: .3rem; border: 0;
-    background: linear-gradient(to right,
-      currentColor 0 38%, transparent 38% 62%, currentColor 62% 100%);
-  }
-  .rail__playname { opacity: 0; transition: opacity 200ms var(--sc-ease-out); }
-  .rail:hover .rail__playname,
-  .rail__play:focus-visible .rail__playname,
-  .rail__play[aria-pressed="true"] .rail__playname { opacity: 1; }
-
-  /* --------------------------------------------------------------- copy ---- */
-  .kicker {
-    font-family: var(--sc-font-display); font-size: var(--sc-t-xs);
-    font-weight: 600; letter-spacing: var(--sc-track-wide);
-    text-transform: uppercase; color: var(--sc-accent);
-  }
-  /* Driven from the leg progress the engine publishes on :root, NOT declared as
-     a copy block: the contrast pass hides every copy block to photograph the
-     frame underneath, so a scrim that is itself a copy block is never measured
-     and the fix silently does nothing. Measured 2.77:1 that way. */
-  .finale-scrim {
-    position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: 0;
-    background: linear-gradient(to top,
-      rgba(5,7,10,.97) 0%, rgba(5,7,10,.9) 28%, rgba(5,7,10,.62) 54%, rgba(5,7,10,0) 80%);
-  }
-  .hero-scrim {
-    position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: 0;
-    background:
-      linear-gradient(to top,
-        rgba(5,7,10,.95) 0%, rgba(5,7,10,.88) 32%, rgba(5,7,10,.6) 58%, rgba(5,7,10,0) 84%),
-      linear-gradient(to right,
-        rgba(5,7,10,.72) 0%, rgba(5,7,10,.3) 38%, rgba(5,7,10,0) 62%);
-  }
-  /* Full while the hero holds, gone by the time the hero copy has faded. */
-  :root.at-hero .hero-scrim {
-    opacity: clamp(0, calc((0.66 - var(--sc-segp, 0)) * 3.2), 1);
-  }
-
-  :root.at-finale .finale-scrim {
-    opacity: clamp(0, calc((var(--sc-segp, 0) - 0.1) * 3.4), 1);
-  }
-  /* The generated footage converged: the drift, the planet and the return all
-     resolve as "horizon with sun", so the peak stopped reading as a peak. An
-     even pace is mandatory here (weight over clip length must match across
-     legs), so the peak cannot be given more scroll the way an act page would.
-     The fix is a grade instead: the drift leg opens desaturated and dim and
-     recovers to neutral across its OWN progress, so its last frame matches the
-     next leg's first frame exactly and the seam stays invisible. The planet
-     then blooms by contrast rather than by force. */
-  /* The cabin is genuinely bright and the hero block carries small accent type,
-     which needs 4.5:1, not the 3:1 a display line gets. Grading the leg down
-     buys that without laying a heavier sheet over the photograph, and it
-     recovers on the same curve as the scrim, so by the time the hero has gone
-     the image is untouched and the seam into leg 2 is unaffected. */
-  :root.at-hero [data-sc-segment]:nth-child(1) :is(video, .sc-world__poster) {
-    filter: brightness(clamp(0.66, calc(0.66 + var(--sc-segp, 0) * 0.52), 1));
-  }
-
-  :root.at-drift [data-sc-segment]:nth-child(4) :is(video, .sc-world__poster) {
-    filter: saturate(calc(0.5 + var(--sc-segp, 0) * 0.5))
-            brightness(calc(0.76 + var(--sc-segp, 0) * 0.24));
-  }
-  /* Set uppercase in CSS rather than typed in caps, so screen readers get the
-     sentence and not a shouted string. Caps at display size want a touch MORE
-     tracking, not less: the tighten-as-it-grows rule is for mixed case, and
-     applying it to caps closes the counters up. */
-  .hero-h1 {
-    text-transform: uppercase;
-    letter-spacing: 0.005em;
-    text-wrap: balance;
-    max-width: 16ch;
-  }
-  .sc-world__copy .sc-body { max-width: 32ch; }
-  .ask { font-size: var(--sc-t-lg); line-height: 1.6; max-width: var(--sc-measure); }
-  .ask a {
-    color: var(--sc-accent); text-decoration: underline;
-    text-underline-offset: .22em; text-decoration-thickness: 1px;
-    transition: color 140ms var(--sc-ease-out);
-  }
-  .ask a:hover { color: var(--sc-ink); }
-  .ask a:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 4px; border-radius: 2px; }
-
-  /* ---------------------------------------------------------- the phone ---- */
-  @media (max-width: 860px) {
-    .rail { right: var(--sc-4); }
-    .rail__leg, .rail__play { grid-template-columns: 1.25rem; }
-    .rail__name, .rail__playname { display: none; }
-    .hero-h1 { font-size: var(--sc-t-2xl) !important; }
-  }
-</style>
-</head>
-<body>
-
-<span data-sc-progress></span>
-<div class="sc-grain" aria-hidden="true"></div>
-
-<div data-sc-mode="worldflight" data-sc-seam="0.16" data-sc-lerp="0.12">
-
-  <!-- Every leg is 5s and every weight is 1.1, so weight/clip_seconds is 0.22
-       everywhere. That ratio is how fast the world moves under the hand, and a
-       spread across legs is what makes a flight surge and drag for no reason
-       the reader can see. Track: 7 x 1.1 + 1 = 8.7vh.
-
-       data-sc-lerp varies per leg on purpose. That is the signature move: the
-       playhead is stiff while the body is strapped to a seat, loose once the
-       camera is outside, and stiffens again on the way back in. -->
-  <div data-sc-world>
-    <div data-sc-segment data-sc-w="1.1" data-sc-linger="0.28" data-sc-waypoint="Cabine">
-      <img class="sc-world__poster" src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" alt="Corredor central da cabine, passageiros presos aos assentos, uma vigia acesa ao fundo." decoding="async">
-      <video data-sc-src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" data-sc-src-mobile="assets/leg1-m.mp4" data-sc-lerp="0.42"></video>
-    </div>
-    <div data-sc-segment data-sc-w="1.1" data-sc-linger="0.3" data-sc-waypoint="Vigia">
-      <img class="sc-world__poster" src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" alt="A vigia crescendo até ocupar o quadro, reflexos das luzes internas no vidro." decoding="async">
-      <video data-sc-src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" data-sc-src-mobile="assets/leg2-m.mp4" data-sc-lerp="0.34"></video>
-    </div>
-    <div data-sc-segment data-sc-w="1.1" data-sc-linger="0.34" data-sc-waypoint="Travessia">
-      <img class="sc-world__poster" src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" alt="A câmera atravessa o vidro e o casco da nave aparece sobre a curva da Terra." decoding="async">
-      <video data-sc-src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" data-sc-src-mobile="assets/leg3-m.mp4" data-sc-lerp="0.12"></video>
-    </div>
-    <div data-sc-segment data-sc-w="1.1" data-sc-linger="0.42" data-sc-waypoint="Deriva">
-      <img class="sc-world__poster" src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" alt="A nave sai do quadro e resta o campo de estrelas sobre o limbo do planeta." decoding="async">
-      <video data-sc-src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" data-sc-src-mobile="assets/leg4-m.mp4" data-sc-lerp="0.07"></video>
-    </div>
-    <div data-sc-segment data-sc-w="1.1" data-sc-linger="0.46" data-sc-waypoint="Planeta">
-      <img class="sc-world__poster" src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" alt="O horizonte se curvando e a linha âmbar do terminador atravessando o limbo." decoding="async">
-      <video data-sc-src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" data-sc-src-mobile="assets/leg5-m.mp4" data-sc-lerp="0.07"></video>
-    </div>
-    <div data-sc-segment data-sc-w="1.1" data-sc-linger="0.3" data-sc-waypoint="Retorno">
-      <img class="sc-world__poster" src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" alt="A nave entra no quadro de novo, pequena e branca, sobre as nuvens." decoding="async">
-      <video data-sc-src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" data-sc-src-mobile="assets/leg6-m.mp4" data-sc-lerp="0.14"></video>
-    </div>
-    <div data-sc-segment data-sc-w="1.1" data-sc-linger="0.26" data-sc-waypoint="Reencontro">
-      <img class="sc-world__poster" src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" alt="A aproximaçêo até a vigia por fora, e atrás do vidro o rosto de um passageiro." decoding="async">
-      <video data-sc-src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" data-sc-src-mobile="assets/leg7-m.mp4" data-sc-lerp="0.3"></video>
-    </div>
-  </div>
-
-  <!-- Windows are fractions of the WHOLE track, not of a leg. Leg n spans
-       [n-1, n] x 1.1 / 8.7, so the boundaries are 0.126, 0.253, 0.379, 0.506,
-       0.632, 0.759, 0.885, and the last 0.115 is the landing viewport. -->
-  <div data-sc-world-copy>
-    <div class="sc-world__scrim sc-scrim sc-scrim--band" aria-hidden="true"></div>
-    <!-- The stock band tops out at 58% of the frame, and the last leg stays
-         bright well above that: the closing block measured 2.77:1 against it.
-         Rather than darken the whole flight to fix one leg, this second scrim
-         carries the finale's own window, so the density arrives exactly when
-         that block does and every other leg keeps its full image. It is a
-         sibling of the copy, never a child: the contrast pass hides a copy
-         block and everything inside it to photograph the frame underneath, so
-         a scrim nested in the text is never measured. -->
-    <!-- The cabin has a blazing porthole dead centre and lit ceiling panels, and
-         the hero headline is tall enough to reach them: it measured 1.12:1
-         against the stock band. Same mechanism as the closing scrim, armed on
-         the first leg and leaving with the hero copy. -->
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="finale-scrim" aria-hidden="true"></div>
-
-    <div class="sc-copy sc-copy--lead" data-sc-copy data-sc-window="hero">
-      <p class="kicker">Meridiano</p>
-      <h1 class="sc-display sc-display--xl hero-h1">Venha para o futuro com a gente</h1>
-      <p class="sc-body">Voo orbital tripulado. Registro de bordo.</p>
-    </div>
-
-    <div class="sc-copy sc-copy--trail" data-sc-copy data-sc-window="0.31 0.42">
-      <h2 class="sc-display sc-display--md">Casco de voo</h2>
-      <p class="sc-body">Cada peça tem histórico de teste.</p>
-    </div>
-
-    <div class="sc-copy sc-copy--lead" data-sc-copy data-sc-window="0.55 0.70">
-      <h2 class="sc-display sc-display--lg">A Terra inteira, sem moldura.</h2>
-    </div>
-
-    <div class="sc-copy sc-copy--lead" data-sc-copy data-sc-window="finale">
-      <h2 class="sc-display sc-display--xl hero-h1">Venha, tem lugar ainda</h2>
-      <p class="ask">
-        A próxima tripulaçêo ainda nêo está completa. Quando abrir a próxima
-        janela de lançamento, dá para
-        <a href="https://linnoff88-dev.github.io/arckhe-ai/">reservar assento</a>.
-      </p>
-    </div>
-  </div>
-
-  <nav class="rail" aria-label="Rota do voo">
-    <button class="rail__play" type="button" aria-pressed="false">
-      <span class="rail__icon" aria-hidden="true"></span>
-      <span class="rail__playname">Voar sozinho</span>
-    </button>
-    <button class="rail__leg" data-leg="0" aria-current="true"><span class="rail__name">Cabine</span></button>
-    <button class="rail__leg" data-leg="1"><span class="rail__name">Vigia</span></button>
-    <button class="rail__leg" data-leg="2"><span class="rail__name">Travessia</span></button>
-    <button class="rail__leg" data-leg="3"><span class="rail__name">Deriva</span></button>
-    <button class="rail__leg" data-leg="4"><span class="rail__name">Planeta</span></button>
-    <button class="rail__leg" data-leg="5"><span class="rail__name">Retorno</span></button>
-    <button class="rail__leg" data-leg="6"><span class="rail__name">Reencontro</span></button>
-  </nav>
-
-  <div data-sc-spacer aria-hidden="true"></div>
-</div>
-
-<script src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/"></script>
-<script>
-ScrollCraft.mount(document);
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"> <title>MERIDIANO · um voo só, do assento até a Terra</title> <meta name="description" content="Um veículo tripulado que sobe com a cabine cheia e dá a volta na Terra. A página inteira é o voo, sem um corte."> <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0D0F'/><circle cx='16' cy='16' r='7' fill='none' stroke='%23E8863A' stroke-width='2'/></svg>"> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=IBM+Plex+Sans:wght@400;500&family=Atkinson+Hyperlegible&display=swap"> <link rel="stylesheet" href="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/"> <style>:root{--sc-canvas:#0B0D0F;--sc-surface:#15181C;--sc-ink:#ECEEF0;--sc-ink-soft:#98A2AA;--sc-accent:#E8863A;--sc-accent-ink:#0B0D0F;--sc-font-display:"Archivo",system-ui,sans-serif;--sc-font-text:"IBM Plex Sans",system-ui,sans-serif}.rail{position:fixed;z-index:var(--sc-z-chrome);right:var(--sc-gutter);top:0;bottom:0;display:grid;align-content:center;justify-items:end;gap:var(--sc-3);pointer-events:none}.rail__leg,.rail__play{pointer-events:auto}.rail::before{content:"";position:fixed;right:0;top:0;bottom:0;width:15rem;background:linear-gradient(to left,rgba(5,7,10,.5) 0,rgba(5,7,10,.26) 38%,rgba(5,7,10,0) 100%);pointer-events:none;z-index:-1}.rail__leg{all:unset;pointer-events:auto;cursor:pointer;display:grid;grid-template-columns:auto 1.5rem;align-items:center;gap:var(--sc-3);text-align:right;font-family:var(--sc-font-display);font-size:var(--sc-t-xs);font-weight:600;letter-spacing:var(--sc-track-wide);text-transform:uppercase;color:color-mix(in oklab,var(--sc-ink) 62%,transparent);text-shadow:0 1px 3px rgba(5,7,10,.85);transition:color 180ms var(--sc-ease-out)}.rail__leg::before{content:"";order:2;height:1px;width:1.5rem;background:currentColor;justify-self:end;transition:width 220ms var(--sc-ease-out),background 180ms var(--sc-ease-out)}.rail__name{order:1}.rail__leg:hover{color:color-mix(in oklab,var(--sc-ink) 72%,transparent)}.rail__leg:focus-visible{outline:2px solid var(--sc-accent);outline-offset:6px;border-radius:2px}.rail__leg[aria-current=true]{color:var(--sc-ink)}.rail__leg[aria-current=true]::before{background:var(--sc-accent);width:2.75rem}.rail__name{opacity:0;transition:opacity .2s var(--sc-ease-out)}.rail:hover .rail__name,.rail__leg[aria-current=true] .rail__name{opacity:1}.rail__play{all:unset;pointer-events:auto;cursor:pointer;display:grid;grid-template-columns:auto 1.5rem;align-items:center;gap:var(--sc-3);margin-bottom:var(--sc-4);text-align:right;font-family:var(--sc-font-display);font-size:var(--sc-t-xs);font-weight:600;letter-spacing:var(--sc-track-wide);text-transform:uppercase;color:color-mix(in oklab,var(--sc-ink) 74%,transparent);text-shadow:0 1px 3px rgba(5,7,10,.85);transition:color 180ms var(--sc-ease-out)}.rail__icon{order:2;justify-self:end}.rail__playname{order:1}.rail__play:hover{color:var(--sc-ink)}.rail__play:focus-visible{outline:2px solid var(--sc-accent);outline-offset:6px;border-radius:2px}.rail__icon{width:0;height:0;margin-left:.35rem;border-left:.6rem solid currentColor;border-top:.4rem solid transparent;border-bottom:.4rem solid transparent}.rail__play[aria-pressed=true]{color:var(--sc-accent)}.rail__play[aria-pressed=true] .rail__icon{width:.55rem;height:.8rem;margin-left:.3rem;border:0;background:linear-gradient(to right,currentColor 0 38%,transparent 38% 62%,currentColor 62% 100%)}.rail__playname{opacity:0;transition:opacity .2s var(--sc-ease-out)}.rail:hover .rail__playname,.rail__play:focus-visible .rail__playname,.rail__play[aria-pressed=true] .rail__playname{opacity:1}.kicker{font-family:var(--sc-font-display);font-size:var(--sc-t-xs);font-weight:600;letter-spacing:var(--sc-track-wide);text-transform:uppercase;color:var(--sc-accent)}.finale-scrim{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0;background:linear-gradient(to top,rgba(5,7,10,.97) 0,rgba(5,7,10,.9) 28%,rgba(5,7,10,.62) 54%,rgba(5,7,10,0) 80%)}.hero-scrim{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0;background:linear-gradient(to top,rgba(5,7,10,.95) 0,rgba(5,7,10,.88) 32%,rgba(5,7,10,.6) 58%,rgba(5,7,10,0) 84%),linear-gradient(to right,rgba(5,7,10,.72) 0,rgba(5,7,10,.3) 38%,rgba(5,7,10,0) 62%)}:root.at-hero .hero-scrim{opacity:clamp(0, calc((.66 - var(--sc-segp, 0)) * 3.2), 1)}:root.at-finale .finale-scrim{opacity:clamp(0, calc((var(--sc-segp, 0) - .1) * 3.4), 1)}:root.at-hero [data-sc-segment]:first-child :is(video,.sc-world__poster){filter:brightness(clamp(.66, calc(.66 + var(--sc-segp, 0) * .52), 1))}:root.at-drift [data-sc-segment]:nth-child(4) :is(video,.sc-world__poster){filter:saturate(calc(.5 + var(--sc-segp, 0) * .5)) brightness(calc(.76 + var(--sc-segp, 0) * .24))}.hero-h1{text-transform:uppercase;letter-spacing:.005em;text-wrap:balance;max-width:16ch}.sc-world__copy .sc-body{max-width:32ch}.ask{font-size:var(--sc-t-lg);line-height:1.6;max-width:var(--sc-measure)}.ask a{color:var(--sc-accent);text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px;transition:color 140ms var(--sc-ease-out)}.ask a:hover{color:var(--sc-ink)}.ask a:focus-visible{outline:2px solid var(--sc-accent);outline-offset:4px;border-radius:2px}@media (max-width:860px){.rail{right:var(--sc-4)}.rail__leg,.rail__play{grid-template-columns:1.25rem}.rail__name,.rail__playname{display:none}.hero-h1{font-size:var(--sc-t-2xl)!important}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <span data-sc-progress></span> <div class="sc-grain" aria-hidden="true"></div> <div data-sc-mode="worldflight" data-sc-seam="0.16" data-sc-lerp="0.12"> <div data-sc-world> <div data-sc-segment data-sc-w="1.1" data-sc-linger="0.28" data-sc-waypoint="Cabine"> <img class="sc-world__poster" src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" alt="Corredor central da cabine, passageiros presos aos assentos, uma vigia acesa ao fundo." decoding="async"> <video data-sc-src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" data-sc-src-mobile="assets/leg1-m.mp4" data-sc-lerp="0.42"></video> </div> <div data-sc-segment data-sc-w="1.1" data-sc-linger="0.3" data-sc-waypoint="Vigia"> <img class="sc-world__poster" src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" alt="A vigia crescendo até ocupar o quadro, reflexos das luzes internas no vidro." decoding="async"> <video data-sc-src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" data-sc-src-mobile="assets/leg2-m.mp4" data-sc-lerp="0.34"></video> </div> <div data-sc-segment data-sc-w="1.1" data-sc-linger="0.34" data-sc-waypoint="Travessia"> <img class="sc-world__poster" src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" alt="A câmera atravessa o vidro e o casco da nave aparece sobre a curva da Terra." decoding="async"> <video data-sc-src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" data-sc-src-mobile="assets/leg3-m.mp4" data-sc-lerp="0.12"></video> </div> <div data-sc-segment data-sc-w="1.1" data-sc-linger="0.42" data-sc-waypoint="Deriva"> <img class="sc-world__poster" src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" alt="A nave sai do quadro e resta o campo de estrelas sobre o limbo do planeta." decoding="async"> <video data-sc-src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" data-sc-src-mobile="assets/leg4-m.mp4" data-sc-lerp="0.07"></video> </div> <div data-sc-segment data-sc-w="1.1" data-sc-linger="0.46" data-sc-waypoint="Planeta"> <img class="sc-world__poster" src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" alt="O horizonte se curvando e a linha âmbar do terminador atravessando o limbo." decoding="async"> <video data-sc-src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" data-sc-src-mobile="assets/leg5-m.mp4" data-sc-lerp="0.07"></video> </div> <div data-sc-segment data-sc-w="1.1" data-sc-linger="0.3" data-sc-waypoint="Retorno"> <img class="sc-world__poster" src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" alt="A nave entra no quadro de novo, pequena e branca, sobre as nuvens." decoding="async"> <video data-sc-src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" data-sc-src-mobile="assets/leg6-m.mp4" data-sc-lerp="0.14"></video> </div> <div data-sc-segment data-sc-w="1.1" data-sc-linger="0.26" data-sc-waypoint="Reencontro"> <img class="sc-world__poster" src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" alt="A aproximação até a vigia por fora, e atrás do vidro o rosto de um passageiro." decoding="async"> <video data-sc-src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/" data-sc-src-mobile="assets/leg7-m.mp4" data-sc-lerp="0.3"></video> </div> </div> <div data-sc-world-copy> <div class="sc-world__scrim sc-scrim sc-scrim--band" aria-hidden="true"></div> <div class="hero-scrim" aria-hidden="true"></div> <div class="finale-scrim" aria-hidden="true"></div> <div class="sc-copy sc-copy--lead" data-sc-copy data-sc-window="hero"> <p class="kicker">Meridiano</p> <h1 class="sc-display sc-display--xl hero-h1">Venha para o futuro com a gente</h1> <p class="sc-body">Voo orbital tripulado. Registro de bordo.</p> </div> <div class="sc-copy sc-copy--trail" data-sc-copy data-sc-window="0.31 0.42"> <h2 class="sc-display sc-display--md">Casco de voo</h2> <p class="sc-body">Cada peça tem histórico de teste.</p> </div> <div class="sc-copy sc-copy--lead" data-sc-copy data-sc-window="0.55 0.70"> <h2 class="sc-display sc-display--lg">A Terra inteira, sem moldura.</h2> </div> <div class="sc-copy sc-copy--lead" data-sc-copy data-sc-window="finale"> <h2 class="sc-display sc-display--xl hero-h1">Venha, tem lugar ainda</h2> <p class="ask"> A próxima tripulação ainda não está completa. Quando abrir a próxima janela de lançamento, dá para <a href="https://linnoff88-dev.github.io/arckhe-ai/">reservar assento</a>. </p> </div> </div> <nav class="rail" aria-label="Rota do voo"> <button class="rail__play" type="button" aria-pressed="false"> <span class="rail__icon" aria-hidden="true"></span> <span class="rail__playname">Voar sozinho</span> </button> <button class="rail__leg" data-leg="0" aria-current="true"><span class="rail__name">Cabine</span></button> <button class="rail__leg" data-leg="1"><span class="rail__name">Vigia</span></button> <button class="rail__leg" data-leg="2"><span class="rail__name">Travessia</span></button> <button class="rail__leg" data-leg="3"><span class="rail__name">Deriva</span></button> <button class="rail__leg" data-leg="4"><span class="rail__name">Planeta</span></button> <button class="rail__leg" data-leg="5"><span class="rail__name">Retorno</span></button> <button class="rail__leg" data-leg="6"><span class="rail__name">Reencontro</span></button> </nav> <div data-sc-spacer aria-hidden="true"></div> </div> <script src="https://linnoff88-dev.github.io/arckhe-scroll-craft/examples/meridiano-voo/"></script> <script> ScrollCraft.mount(document);
 
 /* The spacer is sized once, at mount, from innerHeight. If that reports 0 at
    that moment the track is 0px and the flight never advances, and it fails
@@ -397,7 +122,45 @@ addEventListener('sc:waypoint', function (e) {
       stop();
     }, { passive: true });
   });
-})();
-</script>
-</body>
-</html>
+})(); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

@@ -25,9 +25,9 @@ Un solo mundo ininterrumpido. Toda la página es un escenario fijo: caes en un m
 ![Orrery, un recorrido de desplazamiento por un mundo continuo](media/orrery.webp)
 
 ### PERKFORM · un café con proteínas
-Un plano secuencia cARCKHÉtográfico que, a mitad de la página, corta en seco a dos escenarios invertidos a sangre. Ruidosa, centrada en el producto y la única de las tres que alza la voz.
+Un plano secuencia cinematográfico que, a mitad de la página, corta en seco a dos escenarios invertidos a sangre. Ruidosa, centrada en el producto y la única de las tres que alza la voz.
 
-![PERKFORM, una página de producto cARCKHÉtográfica en plano secuencia](media/perkform.webp)
+![PERKFORM, una página de producto cinematográfica en plano secuencia](media/perkform.webp)
 
 ### Fallowbank · un estudio de diseño y construcción de paisajes
 Serena, documental, sobria. Texto al estilo de una ficha de museo sobre fotografías reales, y un cierre que es una línea de texto continuo en lugar de un botón.
@@ -41,7 +41,7 @@ Serena, documental, sobria. Texto al estilo de una ficha de museo sobre fotograf
 **Interacción, participación y originalidad irrepetible**
 
 - **El desplazamiento es la línea de tiempo.** El video avanza o retrocede fotograma a fotograma con la rueda, las secciones quedan fijas mientras avanza su argumento, los carruseles se desplazan hacia los lados, los titulares se ensamblan línea por línea, el fondo de la página cambia de color a medida que avanzas y el puntero mueve elementos que no están desplazándose.
-- **Ocho gramáticas de página mutuamente excluyentes.** Plano secuencia cARCKHÉtográfico, editorial por capítulos, superficie viva, mundo continuo, póster tipográfico, galería, escenario dividido y secuencia rítmica de cortes. Cada una *prohíbe* lo que las demás requieren, así que dos creaciones no pueden terminar pareciéndose sin que te des cuenta.
+- **Ocho gramáticas de página mutuamente excluyentes.** Plano secuencia cinematográfico, editorial por capítulos, superficie viva, mundo continuo, póster tipográfico, galería, escenario dividido y secuencia rítmica de cortes. Cada una *prohíbe* lo que las demás requieren, así que dos creaciones no pueden terminar pareciéndose sin que te des cuenta.
 - **Un movimiento distintivo obligatorio.** Cada creación inventa una interacción a medida que solo existe en ese sitio. Cambiar el color de un foco no cuenta.
 - **Un control de huella digital.** Una nueva creación debe diferir de todas las páginas que ya hayas hecho en al menos 4 de 6 dimensiones: gramática, navegación, hero, estructura de actos, cierre y movimiento distintivo. Si no pasa, cambias el plan, no el registro.
 
