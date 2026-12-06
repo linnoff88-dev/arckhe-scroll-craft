@@ -1,4 +1,4 @@
-[![arckhe-scroll-craft — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-scroll-craft/)
+[![arckhe-scroll-craft — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-scroll-craft/guia/)
 
 # scrollcraft
 
